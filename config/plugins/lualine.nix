@@ -4,15 +4,22 @@
     settings = {
       options = {
         globalstatus = true;
-        extensions = [
-          "neo-tree"
-          "toggleterm"
-        ];
-        disabledFiletypes = {
+        # lualine key is snake_case; `settings` is passed through verbatim, so
+        # `disabledFiletypes` was an unknown key and alpha was never excluded.
+        disabled_filetypes = {
           statusline = [ "alpha" ];
         };
-        theme = "catppuccin";
+        # catppuccin 2.0.0 renamed its lualine themes. There is no plain
+        # "catppuccin" any more - it is "catppuccin-nvim" (follows the active
+        # flavour) or catppuccin-{mocha,latte,frappe,macchiato}.
+        theme = "catppuccin-nvim";
       };
+      # `extensions` is a TOP-LEVEL lualine key, not an `options` sub-key.
+      # Nested under options it was silently ignored and neither extension loaded.
+      extensions = [
+        "neo-tree"
+        "toggleterm"
+      ];
       sections = {
         lualine_a = [
           {
